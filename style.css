@@ -1,0 +1,194 @@
+/* Custom Professional Blue Theme */
+:root {
+    --primary-blue-dark: #1A2E4E; /* Darker, professional blue */
+    --primary-blue-light: #2A497A; /* Slightly lighter for accents */
+    --text-light: #f8f9fa; /* Off-white for text on dark backgrounds */
+    --text-dark: #212529; /* Dark text for light backgrounds */
+    --border-radius-custom: 0.75rem; /* More rounded corners */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5; /* Light grey background */
+    color: var(--text-dark);
+}
+
+/* --- Navigation Bar Adjustments --- */
+.navbar {
+    z-index: 1030; /* Ensure navbar is always above the carousel text */
+    position: sticky; 
+    top: 0;
+    width: 100%;
+}
+
+/* Custom Bootstrap Overrides */
+.bg-primary-custom {
+    background-color: var(--primary-blue-dark) !important;
+}
+
+.text-primary-custom {
+    color: var(--primary-blue-dark) !important;
+}
+
+.btn-primary-custom {
+    background-color: var(--primary-blue-light);
+    border-color: var(--primary-blue-light);
+    color: var(--text-light);
+}
+.btn-primary-custom:hover {
+    background-color: #1A3A6A; /* Slightly darker on hover */
+    border-color: #1A3A6A;
+}
+
+.btn-outline-light {
+    border-color: var(--text-light);
+    color: var(--text-light);
+}
+.btn-outline-light:hover {
+    background-color: var(--primary-blue-light);
+    color: var(--text-light);
+}
+
+.btn-outline-primary-custom {
+    border-color: var(--primary-blue-light);
+    color: var(--primary-blue-light);
+}
+.btn-outline-primary-custom:hover {
+    background-color: var(--primary-blue-light);
+    color: var(--text-light);
+}
+
+.rounded-custom {
+    border-radius: var(--border-radius-custom) !important;
+}
+
+.btn-rounded-custom {
+    border-radius: 50rem !important; /* Pill shape for buttons */
+}
+
+/* Carousel overlay button */
+.carousel-overlay {
+    position: absolute;
+    top: 60%; 
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10; 
+}
+
+.carousel-overlay .btn {
+    padding: 1.2rem 2.5rem;
+    font-size: 1.4rem;
+    opacity: 0.95;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* New: Carousel Call to Action Text (Desktop/Tablet default) */
+.carousel-cta-text {
+    position: absolute;
+    top: 30%; 
+    left: 10%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.4); 
+    padding: 1.5rem 2.5rem;
+    border-radius: var(--border-radius-custom);
+    max-width: 50%; 
+}
+
+/* Map styling */
+#map {
+    height: 600px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+#busStatus {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(var(--primary-blue-dark), 0.85);
+    color: var(--text-light);
+    padding: 10px 15px;
+    z-index: 1000;
+    font-weight: bold;
+}
+
+.panel {
+    background: #fff;
+    border-radius: var(--border-radius-custom);
+}
+
+/* Route Cards */
+.route-card {
+    border: 1px solid var(--primary-blue-light);
+    background-color: var(--primary-blue-dark);
+    border-radius: var(--border-radius-custom);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.route-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.route-card h5 {
+    font-weight: bold;
+    color: var(--text-light);
+}
+
+.route-card p {
+    margin: 0.3rem 0;
+    font-size: 0.95rem;
+    color: #ced4da;
+}
+
+/* Ensure this is still in your style.css for the clickable hover effect */
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.25) !important;
+    cursor: pointer;
+    transform: translateY(-2px);
+    transition: all 0.2s ease-in-out;
+}
+
+/* =========================================== */
+/* RESPONSIVE FIXES (MOBILE MODE) */
+/* =========================================== */
+@media (max-width: 768px) {
+    
+    /* Adjust map height on mobile */
+    #map {
+        height: 400px; 
+        margin-top: 15px;
+    }
+    
+    /* FIX: Reposition and resize the CTA text for mobile */
+    .carousel-cta-text {
+        top: 40%; /* Changed from fixed 120px to relative 40% for better vertical centering within the carousel */
+        left: 50%; 
+        transform: translate(-50%, -50%); /* Center based on 40% position */
+        
+        /* Smaller Size Adjustments */
+        max-width: 80%; /* Reduced width */
+        padding: 0.75rem 1rem; /* Reduced padding */
+        text-align: center;
+        background-color: rgba(0, 0, 0, 0.55); /* Slightly darker background for contrast */
+    }
+
+    /* Reduce font size of the header text on mobile */
+    .carousel-cta-text p.display-5 {
+        font-size: 1.2rem; /* CRITICAL: Reduced font size */
+        margin-bottom: 0; /* Remove bottom margin to make it compact */
+        line-height: 1.4; /* Slightly tighter line spacing */
+    }
+
+    /* Adjust the "Find Your Bus" button position */
+    .carousel-overlay {
+        top: 80%; /* Moved button further down to clear the smaller text block */
+    }
+
+    .carousel-overlay .btn {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+}

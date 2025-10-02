@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Tracker Landing</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">BusTracker</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#routes">Routes</a></li>
+                <li class="nav-item"><a class="nav-link" href="#mapSection">Find Bus</a></li>
+                <li class="nav-item"><a class="nav-link" href="#pricingSection">Pricing</a></li> <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                <li class="nav-item">
+                    <button class="btn btn-outline-light ms-3 btn-rounded-custom" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
+                        Admin Login
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="modal fade" id="adminLoginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-primary-custom text-white">
+                <h5 class="modal-title">Admin Login</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="mb-3">
+                        <label for="adminUser" class="form-label">Username</label>
+                        <input type="text" class="form-control" id="adminUser" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="adminPass" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="adminPass" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom w-100 btn-rounded-custom">Login</button>
+                </form>
+                <div id="loginError" class="text-danger mt-2" style="display:none;">Invalid credentials!</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section id="home" class="position-relative">
+    <div id="stsCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="images/sts.jpg" class="d-block w-100" alt="STS 1">
+            </div>
+            <div class="carousel-item">
+                <img src="images/sts 2.png" class="d-block w-100" alt="STS 2">
+            </div>
+            <div class="carousel-item">
+                <img src="images/sts 3.jpg" class="d-block w-100" alt="STS 3">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#stsCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#stsCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="carousel-cta-text">
+        <p class="display-5 text-white fw-bold">Click "Find Your Bus"<br>We'll make your journey easier!</p>
+    </div>
+
+    <div class="carousel-overlay text-center">
+        <a href="#mapSection" class="btn btn-primary-custom btn-lg btn-rounded-custom">Find Your Bus</a>
+    </div>
+</section>
+
+<section id="mapSection" class="mt-4">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="panel p-3 shadow-sm rounded-custom bg-white">
+                    <h5 class="mb-3 text-primary-custom">Find Your Bus</h5>
+                    <form>
+                        <label class="form-label">From:</label>
+                        <select class="form-select mb-2 rounded-custom" id="fromStop" onchange="updateToStops()"></select>
+
+                        <label class="form-label">To:</label>
+                        <select class="form-select mb-2 rounded-custom" id="toStop"></select>
+
+                        <button type="button" class="btn btn-primary-custom w-100 btn-rounded-custom" onclick="findBus()">Find Bus</button>
+                    </form>
+
+                    <div id="rideInfo" class="mt-3"></div>
+                    <div id="infoPanel" class="mt-3 p-2 bg-light border rounded-custom">
+                        <p class="text-muted">Select your destination to see info</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9 position-relative">
+                <div id="map" class="rounded-custom"></div>
+                <div id="busStatus" class="rounded-custom">Loading buses...</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="pricingSection" class="container my-5">
+    <h2 class="text-center mb-4 text-primary-custom">Our Ticket Prices</h2>
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg rounded-custom">
+                <div class="card-header bg-primary-custom text-white text-center rounded-top-custom">
+                    <h4 class="mb-0">Standard Ticket Prices</h4>
+                </div>
+                <div class="card-body">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th scope="col">Destination / Route</th>
+                                <th scope="col">Price (TND)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="priceListTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="routes" class="container my-5">
+    <h2 class="text-center mb-4 text-primary-custom">Available Bus Routes</h2>
+    <div id="routesGrid" class="row g-4">
+        </div>
+    <div class="text-center mt-4">
+        <button id="showMoreBtn" class="btn btn-outline-primary-custom btn-rounded-custom">Show More</button>
+    </div>
+</section>
+
+
+<section id="about" class="container my-5">
+    <h3 class="text-primary-custom">About BusTracker</h3>
+    <p>BusTracker helps you track your buses in real-time with ETA notifications, making public transport efficient and reliable.</p>
+</section>
+
+<footer class="bg-primary-custom text-white text-center py-3 mt-5">
+    <p>&copy; 2023 BusTracker. All rights reserved.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="script.js"></script>
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="busArrivalToast" class="toast align-items-center text-white bg-primary-custom border-0 rounded-custom" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="busArrivalToastBody">
+                Bus is approaching your stop!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
